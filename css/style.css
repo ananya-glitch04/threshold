@@ -1,0 +1,358 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;1,300&display=swap");
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pearl: #f4efe6;
+  --fog-deep: #1a1a22;
+  --fog-mid: #2a2a3a;
+  --irr1: #b8c9e8;
+  --irr2: #e8c9d8;
+  --irr3: #c9e8d4;
+  --ease-dream: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--fog-deep);
+  color: var(--pearl);
+  font-family: "Noto Serif", Georgia, serif;
+  font-weight: 300;
+  cursor: none;
+}
+
+#nebula {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+#fog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 40%,
+    rgba(26, 26, 34, 0.7) 100%
+  );
+}
+
+#vignette {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+}
+
+#stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+#ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+#cursor-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+#ui {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+#ui > * {
+  pointer-events: auto;
+}
+
+.act {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 3s var(--ease-dream);
+}
+
+.act.visible {
+  opacity: 1;
+}
+.act.hidden {
+  display: none;
+}
+
+#threshold-text {
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  letter-spacing: 0.15em;
+  color: var(--pearl);
+  filter: blur(12px);
+  opacity: 0;
+  transition:
+    filter 6s var(--ease-dream),
+    opacity 4s var(--ease-dream);
+  text-align: center;
+  max-width: 600px;
+  padding: 0 2rem;
+}
+
+#threshold-text.resolved {
+  filter: blur(0);
+  opacity: 1;
+}
+
+.orb {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 239, 230, 0.9) 0%,
+    rgba(184, 201, 232, 0.4) 40%,
+    transparent 70%
+  );
+  box-shadow:
+    0 0 40px rgba(244, 239, 230, 0.3),
+    0 0 80px rgba(184, 201, 232, 0.15),
+    0 0 120px rgba(232, 201, 216, 0.1);
+  animation: breathe 4s var(--ease-dream) infinite;
+  transition:
+    width 2s var(--ease-dream),
+    height 2s var(--ease-dream),
+    box-shadow 2s var(--ease-dream);
+}
+
+.orb.grown {
+  width: 100px;
+  height: 100px;
+  box-shadow:
+    0 0 60px rgba(244, 239, 230, 0.5),
+    0 0 120px rgba(184, 201, 232, 0.3),
+    0 0 200px rgba(232, 201, 216, 0.2);
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+.breath-ring {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  opacity: 0;
+  transition: opacity 2s var(--ease-dream);
+}
+
+.breath-ring.visible {
+  opacity: 0.3;
+}
+
+.breath-ring circle {
+  fill: none;
+  stroke: var(--pearl);
+  stroke-width: 1;
+  stroke-dasharray: 565;
+  stroke-dashoffset: 565;
+  animation: breathe-ring 4s var(--ease-dream) infinite;
+  transform-origin: center;
+}
+
+@keyframes breathe-ring {
+  0%,
+  100% {
+    stroke-dashoffset: 565;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+}
+
+#vessel-prompt {
+  font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+  letter-spacing: 0.1em;
+  color: var(--pearl);
+  margin-bottom: 2rem;
+  opacity: 0;
+  transition: opacity 4s var(--ease-dream);
+}
+
+#vessel-prompt.visible {
+  opacity: 1;
+}
+
+#intention-input-wrap {
+  width: min(500px, 80vw);
+  position: relative;
+}
+
+#intention-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(244, 239, 230, 0.2);
+  color: var(--pearl);
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  padding: 0.8rem 0;
+  text-align: center;
+  outline: none;
+  caret-color: var(--irr1);
+  transition: border-color 2s var(--ease-dream);
+}
+
+#intention-input::placeholder {
+  color: rgba(244, 239, 230, 0.2);
+  font-style: italic;
+}
+
+#intention-input:focus {
+  border-bottom-color: rgba(244, 239, 230, 0.5);
+}
+
+#mirror {
+  gap: 2rem;
+  text-align: center;
+}
+
+#mirror-prompt {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  letter-spacing: 0.1em;
+  opacity: 0;
+  transition: opacity 4s var(--ease-dream);
+}
+
+#mirror-prompt.visible {
+  opacity: 1;
+}
+
+#mirror-input {
+  width: min(400px, 70vw);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(244, 239, 230, 0.15);
+  color: var(--pearl);
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  padding: 0.6rem 0;
+  text-align: center;
+  outline: none;
+  resize: none;
+  caret-color: var(--irr2);
+}
+
+.mirror-response {
+  font-size: clamp(0.9rem, 1.6vw, 1.2rem);
+  font-style: italic;
+  color: rgba(244, 239, 230, 0.5);
+  letter-spacing: 0.12em;
+  opacity: 0;
+  transition: opacity 5s var(--ease-dream);
+  max-width: 400px;
+  line-height: 1.8;
+}
+
+.mirror-response.visible {
+  opacity: 1;
+}
+
+.whisper {
+  position: fixed;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(0.8rem, 1.4vw, 1rem);
+  font-style: italic;
+  letter-spacing: 0.2em;
+  color: rgba(244, 239, 230, 0.25);
+  opacity: 0;
+  transition: opacity 6s var(--ease-dream);
+  pointer-events: none;
+  z-index: 5;
+  text-align: center;
+  max-width: 80vw;
+}
+
+.whisper.visible {
+  opacity: 1;
+}
+
+.fade-in {
+  opacity: 0;
+  transition: opacity 4s var(--ease-dream);
+}
+
+.fade-in.visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

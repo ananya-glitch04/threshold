@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Almost → Already</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <canvas id="nebula"></canvas>
+    <div id="fog"></div>
+    <div id="vignette"></div>
+    <canvas id="stars"></canvas>
+    <canvas id="ghost"></canvas>
+    <canvas id="cursor-trail"></canvas>
+
+    <div id="ui">
+      <div id="threshold" class="act">
+        <p id="threshold-text" class="blur-text">You're already there.</p>
+      </div>
+
+      <div id="breath" class="act hidden">
+        <div id="orb" class="orb"></div>
+        <svg id="breath-ring" class="breath-ring" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="90" />
+        </svg>
+      </div>
+
+      <div id="vessel" class="act hidden">
+        <p id="vessel-prompt" class="fade-in">What is already yours?</p>
+        <div id="intention-input-wrap">
+          <input
+            type="text"
+            id="intention-input"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+      </div>
+
+      <div id="mirror" class="act hidden">
+        <p id="mirror-prompt" class="fade-in">Leave it a message.</p>
+        <textarea
+          id="mirror-input"
+          rows="3"
+          placeholder="..."
+          autocomplete="off"
+        ></textarea>
+        <p id="mirror-response" class="mirror-response"></p>
+      </div>
+
+      <p id="whisper" class="whisper"></p>
+    </div>
+
+    <script src="webgl/nebula.js"></script>
+    <script src="js/constants.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/priority-queue.js"></script>
+    <script src="js/spatial-hash.js"></script>
+    <script src="js/intention-tree.js"></script>
+    <script src="js/bloom-filter.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/cursor-trail.js"></script>
+    <script src="js/phantom.js"></script>
+    <script src="js/fog.js"></script>
+    <script src="js/stars.js"></script>
+    <script src="js/acts.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
